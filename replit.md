@@ -48,6 +48,40 @@ Preferred communication style: Simple, everyday language.
 
 **Business Logic**: Achievement tracking system monitors user interactions (clicks, hovers, page visits, palindromes, idle time) and awards achievements based on trigger conditions defined in the database schema.
 
+### Achievement System
+
+**8 Achievement Categories**:
+- **Temporal Anomalies** - Time-based triggers (refresh counts, nocturnal visits, focus exile)
+- **Vibes Only** - Pure energy triggers (hover duration, cursor circles, keyboard smash)
+- **Existential Dread** - Philosophical triggers (idle transcendence, hesitation, silence)
+- **Reality Glitches** - System-bending triggers (rapid clicks, tab chaos, resize chaos)
+- **Quantum States** - Probability-based triggers (scroll velocity, superposition clicks)
+- **Forbidden Knowledge** - Secret triggers (Konami code, DevTools, console confession)
+- **Cosmic Bureaucracy** - Paperwork-themed triggers (form abandonment, T&C speedrun)
+- **Abstract Nonsense** - Pure absurdity (Fibonacci clicks, meaningless achievement, recursive)
+
+**60+ Achievements** with absurd descriptions mixing technical jargon, philosophical depth, and cosmic humor.
+
+**Procedural Lore Generation**: Each forged concateNatio gets AI-generated backstory combining:
+- Cosmic origins ("Born from the heat death of a particularly sassy microwave")
+- Locations ("the Interdimensional DMV, Department of Metaphysical Vibrations")
+- Events ("the Great Stack Overflow of '99")
+- Powers ("It speaks only in deprecated API calls that still somehow work")
+
+### Demo Data
+
+**12 Seeded Users** with absurd names:
+- "Ų̸n̷b̸o̶u̷n̸d̸_Waffle", "NULL_POINTER_GURU", "toast.consciousness"
+- "404_SOUL_NOT_FOUND", "Schrodingers_Typo", "localhost_shaman"
+- Password for all demo users: "demo"
+
+**20 Seeded ConcateNatios** with cosmic names using glitched Unicode:
+- "Ų̸n̷b̸o̶u̷n̸d̸ Waffle Consciousness ∞"
+- "The Eternal Null Pointer ✦"
+- "Recursive Toast Entity mk.VII"
+- "V̸o̶i̷d̷ Pointer to Happiness →∅"
+- "Legacy Code Whisperer v0.0.1-alpha-final-FINAL"
+
 ### Data Storage
 
 **Database**: PostgreSQL via Neon serverless driver (@neondatabase/serverless).
