@@ -198,7 +198,7 @@ export default function CosmicActivityFeed() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-background/50 border-l">
+    <div className="h-full w-full flex flex-col bg-background/50 border-l">
       <div className="p-3 border-b shrink-0">
         <div className="flex items-center gap-2 mb-1">
           <Eye className="w-4 h-4 text-primary animate-pulse" />

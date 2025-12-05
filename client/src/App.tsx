@@ -59,12 +59,12 @@ function AppContent() {
           </header>
           <MotivationalBanner onPhraseChange={trackBannerRead} />
           <div className="flex-1 flex overflow-hidden">
-            <main className="flex-1 overflow-y-auto">
+            <main className="flex-1 lg:flex-[2] overflow-y-auto min-w-0">
               <div className="px-3 py-4 sm:px-6 sm:py-6">
                 <Router />
               </div>
             </main>
-            <aside className="hidden lg:block w-64 xl:w-72 shrink-0 overflow-hidden">
+            <aside className="hidden lg:flex lg:flex-1 shrink-0 overflow-hidden min-w-[280px] max-w-[360px]">
               <CosmicActivityFeed />
             </aside>
           </div>
