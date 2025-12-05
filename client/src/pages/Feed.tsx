@@ -45,17 +45,17 @@ export default function Feed() {
       </div>
 
       {isLoading ? (
-        <div className="max-w-3xl space-y-4">
+        <div className="space-y-4">
           {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 sm:h-40" />)}
         </div>
       ) : feedItems.length > 0 ? (
-        <div className="max-w-3xl border rounded-lg overflow-hidden">
+        <div className="border rounded-lg overflow-hidden">
           {feedItems.map((item: any) => (
             <LiveFeedItem key={item.id} {...item} />
           ))}
         </div>
       ) : (
-        <div className="max-w-3xl text-center py-8 sm:py-12 border rounded-lg bg-muted/20">
+        <div className="text-center py-8 sm:py-12 border rounded-lg bg-muted/20">
           <p className="text-sm sm:text-base text-muted-foreground">No concateNatios forged yet. Be the first!</p>
         </div>
       )}

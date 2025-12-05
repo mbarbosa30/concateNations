@@ -60,7 +60,7 @@ function AppContent() {
           <MotivationalBanner onPhraseChange={trackBannerRead} />
           <div className="flex-1 flex overflow-hidden">
             <main className="flex-1 overflow-y-auto">
-              <div className="container max-w-screen-xl mx-auto px-3 py-4 sm:p-6">
+              <div className="px-3 py-4 sm:px-6 sm:py-6">
                 <Router />
               </div>
             </main>
