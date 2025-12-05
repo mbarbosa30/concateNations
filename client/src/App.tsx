@@ -64,7 +64,7 @@ function AppContent() {
                 <Router />
               </div>
             </main>
-            <aside className="hidden xl:block w-72 shrink-0 overflow-hidden">
+            <aside className="hidden lg:block w-64 xl:w-72 shrink-0 overflow-hidden">
               <CosmicActivityFeed />
             </aside>
           </div>
