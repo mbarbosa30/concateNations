@@ -9,6 +9,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import ThemeToggle from "@/components/ThemeToggle";
 import MotivationalBanner from "@/components/MotivationalBanner";
 import CosmicOverheatMeter from "@/components/CosmicOverheatMeter";
+import CosmicActivityFeed from "@/components/CosmicActivityFeed";
 import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
 import { AchievementProvider, useAchievements } from "@/contexts/AchievementContext";
 import Dashboard from "@/pages/Dashboard";
@@ -57,11 +58,16 @@ function AppContent() {
             <ThemeToggle />
           </header>
           <MotivationalBanner onPhraseChange={trackBannerRead} />
-          <main className="flex-1 overflow-y-auto">
-            <div className="container max-w-screen-2xl mx-auto px-3 py-4 sm:p-6">
-              <Router />
-            </div>
-          </main>
+          <div className="flex-1 flex overflow-hidden">
+            <main className="flex-1 overflow-y-auto">
+              <div className="container max-w-screen-xl mx-auto px-3 py-4 sm:p-6">
+                <Router />
+              </div>
+            </main>
+            <aside className="hidden xl:block w-72 shrink-0 overflow-hidden">
+              <CosmicActivityFeed />
+            </aside>
+          </div>
         </div>
       </div>
     </SidebarProvider>
