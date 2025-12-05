@@ -1,6 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { Activity, Zap, Radio, Eye, Clock, Sparkles, AlertTriangle, TrendingUp, TrendingDown, Minus } from "lucide-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Activity, Zap, Radio, Eye, Sparkles, AlertTriangle, TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 const demoUsers = [
   "Ų̸n̷b̸o̶u̷n̸d̸_Waffle",
@@ -198,7 +197,7 @@ export default function CosmicActivityFeed() {
   };
 
   return (
-    <div className="h-full w-full flex flex-col bg-background/50 border-l">
+    <div className="flex flex-col">
       <div className="p-3 border-b shrink-0">
         <div className="flex items-center gap-2 mb-1">
           <Eye className="w-4 h-4 text-primary animate-pulse" />
@@ -232,29 +231,27 @@ export default function CosmicActivityFeed() {
         </div>
       </div>
 
-      <ScrollArea className="flex-1 px-3">
-        <div className="space-y-2 pb-3">
-          {events.map((event) => {
-            const Icon = event.icon;
-            return (
-              <div
-                key={event.id}
-                className="text-xs leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300"
-              >
-                <div className="flex items-start gap-1.5">
-                  <Icon className={`w-3 h-3 mt-0.5 shrink-0 ${getEventStyle(event.type)}`} />
-                  <div className="flex-1 min-w-0">
-                    <span className={getEventStyle(event.type)}>{event.message}</span>
-                    <div className="text-[10px] text-muted-foreground/60 font-mono mt-0.5">
-                      {formatTime(event.timestamp)}
-                    </div>
+      <div className="space-y-2 px-3 pb-3">
+        {events.slice(0, 20).map((event) => {
+          const Icon = event.icon;
+          return (
+            <div
+              key={event.id}
+              className="text-xs leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-1.5">
+                <Icon className={`w-3 h-3 mt-0.5 shrink-0 ${getEventStyle(event.type)}`} />
+                <div className="flex-1 min-w-0">
+                  <span className={getEventStyle(event.type)}>{event.message}</span>
+                  <div className="text-[10px] text-muted-foreground/60 font-mono mt-0.5">
+                    {formatTime(event.timestamp)}
                   </div>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </ScrollArea>
+            </div>
+          );
+        })}
+      </div>
 
       <div className="p-3 border-t text-center shrink-0">
         <div className="text-[10px] text-muted-foreground font-mono animate-pulse">

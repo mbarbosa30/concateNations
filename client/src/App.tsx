@@ -58,15 +58,19 @@ function AppContent() {
             <ThemeToggle />
           </header>
           <MotivationalBanner onPhraseChange={trackBannerRead} />
-          <div className="flex-1 flex overflow-hidden">
-            <main className="flex-1 lg:flex-[2] overflow-y-auto min-w-0">
-              <div className="px-3 py-4 sm:px-6 sm:py-6">
-                <Router />
-              </div>
-            </main>
-            <aside className="hidden lg:flex lg:flex-1 shrink-0 overflow-hidden min-w-[280px] max-w-[360px]">
-              <CosmicActivityFeed />
-            </aside>
+          <div className="flex-1 overflow-y-auto">
+            <div className="flex min-h-full">
+              <main className="flex-1 lg:flex-[2] min-w-0">
+                <div className="px-3 py-4 sm:px-6 sm:py-6">
+                  <Router />
+                </div>
+              </main>
+              <aside className="hidden lg:block lg:flex-1 min-w-[280px] max-w-[360px] border-l bg-background/50">
+                <div className="sticky top-0 px-3 py-4 sm:px-6 sm:py-6">
+                  <CosmicActivityFeed />
+                </div>
+              </aside>
+            </div>
           </div>
         </div>
       </div>
