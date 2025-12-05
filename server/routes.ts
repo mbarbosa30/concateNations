@@ -175,7 +175,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/concatenatios", requireAuth, async (req, res) => {
     try {
-      const { name, sourceAchievements, cosmicPotential } = req.body;
+      const { name, sourceAchievements, cosmicPotential, lore } = req.body;
       
       if (!name || !sourceAchievements || !Array.isArray(sourceAchievements) || sourceAchievements.length < 2) {
         return res.status(400).json({ error: "Must provide name and at least 2 source achievements" });
@@ -185,10 +185,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Invalid cosmic potential" });
       }
       
+      if (lore && typeof lore !== "string") {
+        return res.status(400).json({ error: "Invalid lore format" });
+      }
+      
       const data = {
         name,
         sourceAchievements,
         cosmicPotential,
+        lore: lore || null,
         userId: req.session.userId!,
       };
       
@@ -231,8 +236,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/leaderboard", async (req, res) => {
     try {
-      const leaderboard = await storage.getLeaderboard();
-      const sanitized = leaderboard.map(sanitizeUser);
+      const leaderboard = await storage.getLeaderboardWithCounts();
+      const sanitized = leaderboard.map(u => ({
+        ...sanitizeUser(u),
+        concatenatiosCount: u.concatenatiosCount,
+      }));
       res.json(sanitized);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch leaderboard" });

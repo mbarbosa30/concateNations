@@ -10,6 +10,7 @@ interface AchievementContextType {
   trackPageVisit: (page: string) => void;
   trackBannerRead: () => void;
   trackForgeEmpty: () => void;
+  trackHesitation: (currentLength: number) => void;
 }
 
 const AchievementContext = createContext<AchievementContextType | null>(null);

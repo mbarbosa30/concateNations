@@ -14,6 +14,7 @@ const iconMap: Record<string, any> = {
   "Existential Dread": Zap,
   "Reality Glitches": Brain,
   "Quantum States": Flame,
+  "Forbidden Knowledge": Star,
   default: Star,
 };
 
@@ -24,6 +25,7 @@ const categories = [
   "Existential Dread",
   "Quantum States",
   "Reality Glitches",
+  "Forbidden Knowledge",
 ];
 
 export default function Achievements() {

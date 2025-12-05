@@ -36,6 +36,7 @@ export const concatenatios = pgTable("concatenatios", {
   name: text("name").notNull(),
   sourceAchievements: text("source_achievements").array().notNull(),
   cosmicPotential: integer("cosmic_potential").notNull(),
+  lore: text("lore"),
   forgedAt: timestamp("forged_at").notNull().defaultNow(),
 });
 

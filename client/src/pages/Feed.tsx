@@ -28,6 +28,7 @@ export default function Feed() {
     concateNatioName: item.name,
     sourceAchievements: item.sourceAchievements || [],
     timestamp: formatTimestamp(item.forgedAt),
+    lore: item.lore,
     reactions: item.reactions || { heart: 0, flame: 0, brain: 0, sparkles: 0, zap: 0 },
     onReact: isAuthenticated 
       ? (type: string) => reactionMutation.mutate({ id: item.id, reactionType: type })

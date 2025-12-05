@@ -1,5 +1,5 @@
 import { Switch, Route, useLocation } from "wouter";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -8,6 +8,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import ThemeToggle from "@/components/ThemeToggle";
 import MotivationalBanner from "@/components/MotivationalBanner";
+import CosmicOverheatMeter from "@/components/CosmicOverheatMeter";
 import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
 import { AchievementProvider, useAchievements } from "@/contexts/AchievementContext";
 import Dashboard from "@/pages/Dashboard";
@@ -43,11 +44,14 @@ function AppContent() {
 
   return (
     <SidebarProvider style={style as React.CSSProperties}>
-      <div className="flex h-screen w-full">
+      <div className="flex h-screen w-full crt-effect reality-distort">
         <AppSidebar />
         <div className="flex flex-col flex-1 overflow-hidden">
           <header className="flex items-center justify-between gap-4 p-4 border-b flex-shrink-0">
             <SidebarTrigger data-testid="button-sidebar-toggle" />
+            <div className="flex-1 max-w-md">
+              <CosmicOverheatMeter />
+            </div>
             <ThemeToggle />
           </header>
           <MotivationalBanner onPhraseChange={trackBannerRead} />

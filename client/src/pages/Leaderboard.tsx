@@ -12,7 +12,7 @@ export default function Leaderboard() {
     username: user.username,
     userInitials: user.username.slice(0, 2).toUpperCase(),
     cosmicTier: user.cosmicTier,
-    concateNatiosCount: user.tierLevel * 10,
+    concateNatiosCount: user.concatenatiosCount ?? 0,
     absurdityScore: user.absurdityScore,
   })) || [];
 

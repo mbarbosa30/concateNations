@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { X, Sparkles } from "lucide-react";
+import { X, Sparkles, Scroll } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 
 interface SelectedAchievement {
@@ -15,6 +15,8 @@ interface ForgeDropZoneProps {
   onForge: () => void;
   generatedName: string;
   cosmicPotential: number;
+  generatedLore?: string;
+  isForging?: boolean;
 }
 
 export default function ForgeDropZone({
@@ -23,13 +25,15 @@ export default function ForgeDropZone({
   onForge,
   generatedName,
   cosmicPotential,
+  generatedLore,
+  isForging,
 }: ForgeDropZoneProps) {
   const canForge = selectedAchievements.length >= 2;
   const maxSlots = 5;
 
   return (
     <div className="space-y-6">
-      <Card className="p-8 border-2 border-dashed border-primary/30 bg-primary/5 min-h-96 flex flex-col items-center justify-center">
+      <Card className="p-8 border-2 border-dashed border-primary/30 bg-primary/5 min-h-96 flex flex-col items-center justify-center chromatic-aberration">
         {selectedAchievements.length === 0 ? (
           <div className="text-center space-y-3">
             <Sparkles className="w-16 h-16 text-muted-foreground mx-auto opacity-50" />
@@ -48,8 +52,8 @@ export default function ForgeDropZone({
                 return (
                   <div
                     key={index}
-                    className={`aspect-square rounded-lg border-2 border-dashed flex items-center justify-center relative ${
-                      achievement ? "border-primary bg-primary/10" : "border-muted"
+                    className={`aspect-square rounded-lg border-2 border-dashed flex items-center justify-center relative transition-all ${
+                      achievement ? "border-primary bg-primary/10 glow-purple" : "border-muted"
                     }`}
                     data-testid={`slot-${index}`}
                   >
@@ -77,13 +81,27 @@ export default function ForgeDropZone({
             </div>
 
             {canForge && generatedName && (
-              <div className="space-y-3 text-center">
+              <div className="space-y-4 text-center">
                 <p className="text-sm text-muted-foreground uppercase tracking-wider">
-                  Preview
+                  Entity Preview
                 </p>
-                <h3 className="text-2xl font-bold gradient-text" data-testid="text-preview-name">
+                <h3 className="text-2xl font-bold gradient-text glitch-text" data-testid="text-preview-name">
                   {generatedName}
                 </h3>
+                
+                {generatedLore && (
+                  <div className="mt-4 p-4 bg-background/50 rounded-lg border border-primary/20">
+                    <div className="flex items-center gap-2 justify-center mb-2">
+                      <Scroll className="w-4 h-4 text-primary/70" />
+                      <span className="text-xs uppercase tracking-widest text-primary/70 font-mono">
+                        Cosmic Origin
+                      </span>
+                    </div>
+                    <p className="text-sm text-muted-foreground italic leading-relaxed" data-testid="text-preview-lore">
+                      {generatedLore}
+                    </p>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -102,13 +120,13 @@ export default function ForgeDropZone({
 
           <Button
             size="lg"
-            className="w-full glow-purple"
-            disabled={!canForge}
+            className={`w-full glow-purple ${isForging ? 'animate-pulse' : ''}`}
+            disabled={!canForge || isForging}
             onClick={onForge}
             data-testid="button-forge"
           >
-            <Sparkles className="w-4 h-4 mr-2" />
-            Forge concateNatio
+            <Sparkles className={`w-4 h-4 mr-2 ${isForging ? 'animate-spin' : ''}`} />
+            {isForging ? "Forging Reality..." : "Forge concateNatio"}
           </Button>
         </div>
       )}

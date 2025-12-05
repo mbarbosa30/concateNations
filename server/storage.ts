@@ -31,6 +31,7 @@ export interface IStorage {
   removeReaction(userId: string, concatenatioId: string, reactionType: string): Promise<void>;
   
   getLeaderboard(): Promise<User[]>;
+  getLeaderboardWithCounts(): Promise<(User & { concatenatiosCount: number })[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -63,6 +64,7 @@ export class MemStorage implements IStorage {
 
   private seedAchievements() {
     const baseAchievements = [
+      // Original achievements
       { name: "Quantum Toast Whisperer", description: "Refreshed the page exactly 7 times in a row", category: "Temporal Anomalies", rarity: "rare", triggerType: "refresh_count", triggerValue: 7 },
       { name: "Existential Hover Master", description: "Hovered over a button for precisely 4.2 seconds", category: "Vibes Only", rarity: "legendary", triggerType: "hover_duration", triggerValue: 4200 },
       { name: "Palindrome Prophet", description: "Typed a palindrome in search", category: "Existential Dread", rarity: "uncommon", triggerType: "palindrome", triggerValue: 1 },
@@ -73,6 +75,28 @@ export class MemStorage implements IStorage {
       { name: "Button Whisperer", description: "Found the secret hover spot", category: "Vibes Only", rarity: "rare", triggerType: "easter_egg", triggerValue: 1 },
       { name: "Temporal Paradox", description: "Tried to forge before earning achievements", category: "Temporal Anomalies", rarity: "common", triggerType: "forge_empty", triggerValue: 1 },
       { name: "Meaning Seeker", description: "Read the motivational banner 5 times", category: "Existential Dread", rarity: "uncommon", triggerType: "banner_reads", triggerValue: 5 },
+      
+      // NEW TRANSCENDENTALLY ABSURD ACHIEVEMENTS
+      { name: "Konami Consciousness", description: "Entered the sacred code that transcends gaming itself", category: "Forbidden Knowledge", rarity: "legendary", triggerType: "konami_code", triggerValue: 1 },
+      { name: "Nocturnal Dimension Lurker", description: "Accessed the platform between 3:00 AM and 4:00 AM local time", category: "Temporal Anomalies", rarity: "rare", triggerType: "nocturnal_visit", triggerValue: 1 },
+      { name: "The Idle Transcendence", description: "Achieved enlightenment through 66.6 seconds of absolute stillness", category: "Existential Dread", rarity: "legendary", triggerType: "idle_trance", triggerValue: 66600 },
+      { name: "Tab Chaos Orchestrator", description: "Switched tabs 42 times in 60 seconds like a interdimensional DJ", category: "Reality Glitches", rarity: "rare", triggerType: "tab_chaos", triggerValue: 42 },
+      { name: "Circle of Infinite Recursion", description: "Drew a perfect circle with your mouse cursor (or close enough)", category: "Vibes Only", rarity: "uncommon", triggerType: "mouse_circle", triggerValue: 1 },
+      { name: "Focus Exile Survivor", description: "Left the tab unfocused for exactly 5 minutes then returned", category: "Temporal Anomalies", rarity: "uncommon", triggerType: "focus_exile", triggerValue: 300000 },
+      { name: "Void Clipboard Master", description: "Copied absolutely nothing and pasted it into the void", category: "Forbidden Knowledge", rarity: "rare", triggerType: "copy_nothing", triggerValue: 1 },
+      { name: "Forbidden Scroll Velocity", description: "Scrolled at exactly 777 pixels per second for a brief cosmic moment", category: "Quantum States", rarity: "legendary", triggerType: "scroll_velocity", triggerValue: 777 },
+      { name: "Triple Click Summoner", description: "Triple-clicked 7 times to summon ancient text selection powers", category: "Reality Glitches", rarity: "uncommon", triggerType: "triple_click", triggerValue: 7 },
+      { name: "Rapid Fire Enthusiast", description: "Clicked 50 times in 10 seconds with the fury of a thousand suns", category: "Quantum States", rarity: "rare", triggerType: "rapid_clicks", triggerValue: 50 },
+      { name: "The Hesitant One", description: "Started typing, deleted everything, 5 times in a row", category: "Existential Dread", rarity: "common", triggerType: "hesitation", triggerValue: 5 },
+      { name: "Resize Reality Bender", description: "Resized your browser window 11 times seeking the perfect dimension", category: "Reality Glitches", rarity: "uncommon", triggerType: "resize_chaos", triggerValue: 11 },
+      { name: "Keyboard Smash Philosopher", description: "Typed 20 characters in 2 seconds in pure existential expression", category: "Vibes Only", rarity: "rare", triggerType: "keyboard_smash", triggerValue: 20 },
+      { name: "The Refresher of Worlds", description: "Refreshed 42 times total across all sessions combined", category: "Temporal Anomalies", rarity: "legendary", triggerType: "lifetime_refreshes", triggerValue: 42 },
+      { name: "Escape Artist", description: "Pressed Escape 9 times to flee from 9 different realities", category: "Forbidden Knowledge", rarity: "uncommon", triggerType: "escape_presses", triggerValue: 9 },
+      { name: "Right Click Rebel", description: "Right-clicked 13 times defying the context menu gods", category: "Reality Glitches", rarity: "common", triggerType: "right_clicks", triggerValue: 13 },
+      { name: "Silence Before Dawn", description: "Made exactly zero interactions for 2 minutes then suddenly clicked", category: "Existential Dread", rarity: "rare", triggerType: "silence_break", triggerValue: 120000 },
+      { name: "The Parallax Observer", description: "Scrolled up and down 33 times like a cosmic yo-yo", category: "Quantum States", rarity: "uncommon", triggerType: "scroll_oscillation", triggerValue: 33 },
+      { name: "Fullscreen Ascension", description: "Entered and exited fullscreen mode 3 times to phase through dimensions", category: "Forbidden Knowledge", rarity: "rare", triggerType: "fullscreen_toggle", triggerValue: 3 },
+      { name: "The Number Whisperer", description: "Typed the number 1337 somewhere in the application", category: "Forbidden Knowledge", rarity: "legendary", triggerType: "leet_speak", triggerValue: 1 },
     ];
 
     baseAchievements.forEach(a => {
@@ -110,12 +134,20 @@ export class MemStorage implements IStorage {
       });
 
       const concatenatioId = randomUUID();
+      const loreTemplates = [
+        `Born from the collision of unbound thoughts and celestial intent, this entity first manifested in the Quantum Basement during the Great Overflow of '99.`,
+        `Legend speaks of a Toast Entity who once transcended the Void Pointer, but the truth is far more incomprehensible.`,
+        `In the eternal depths of the Interdimensional DMV, where Algorithm Spirit meets Cosmic Debug Log, this concateNatio emerged fully formed.`,
+        `The ancient Buffer Guardian of the Temporal Cafeteria foretold this being's arrival, though they could not comprehend its recursive nature.`,
+        `This entity exists simultaneously in ${Math.floor(Math.random() * 42) + 3} dimensions, experiencing boundless eternity as a single cosmic moment.`,
+      ];
       this.concatenatios.set(concatenatioId, {
         id: concatenatioId,
         userId: id,
         name: `${u.username}'s Cosmic Creation`,
         sourceAchievements: achievementIds.map(aid => this.achievements.get(aid)?.name || ""),
         cosmicPotential: Math.floor(Math.random() * 50) + 50,
+        lore: loreTemplates[Math.floor(Math.random() * loreTemplates.length)],
         forgedAt: new Date(),
       });
     });
@@ -272,6 +304,21 @@ export class MemStorage implements IStorage {
     return Array.from(this.users.values())
       .sort((a, b) => b.absurdityScore - a.absurdityScore)
       .slice(0, 20);
+  }
+
+  async getUserConcatenatiosCount(userId: string): Promise<number> {
+    return Array.from(this.concatenatios.values()).filter(c => c.userId === userId).length;
+  }
+
+  async getLeaderboardWithCounts(): Promise<(User & { concatenatiosCount: number })[]> {
+    const users = Array.from(this.users.values())
+      .sort((a, b) => b.absurdityScore - a.absurdityScore)
+      .slice(0, 20);
+    
+    return users.map(user => ({
+      ...user,
+      concatenatiosCount: Array.from(this.concatenatios.values()).filter(c => c.userId === user.id).length,
+    }));
   }
 }
 
