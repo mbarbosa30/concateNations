@@ -47,10 +47,10 @@ function AppContent() {
 
   return (
     <SidebarProvider style={style as React.CSSProperties} defaultOpen={false}>
-      <div className="flex h-screen w-full crt-effect reality-distort">
+      <div className="flex min-h-screen w-full crt-effect reality-distort">
         <AppSidebar />
-        <div className="flex flex-col flex-1 overflow-hidden min-w-0">
-          <header className="flex items-center justify-between gap-2 sm:gap-4 p-3 sm:p-4 border-b flex-shrink-0">
+        <div className="flex flex-col flex-1 min-w-0">
+          <header className="flex items-center justify-between gap-2 sm:gap-4 p-3 sm:p-4 border-b">
             <SidebarTrigger className="h-10 w-10 sm:h-9 sm:w-9" data-testid="button-sidebar-toggle" />
             <div className="flex-1 max-w-md hidden sm:block">
               <CosmicOverheatMeter />
@@ -58,19 +58,17 @@ function AppContent() {
             <ThemeToggle />
           </header>
           <MotivationalBanner onPhraseChange={trackBannerRead} />
-          <div className="flex-1 overflow-y-auto">
-            <div className="flex min-h-full">
-              <main className="flex-1 lg:flex-[2] min-w-0">
-                <div className="px-3 py-4 sm:px-6 sm:py-6">
-                  <Router />
-                </div>
-              </main>
-              <aside className="hidden lg:block lg:flex-1 min-w-[280px] max-w-[360px] border-l bg-background/50">
-                <div className="sticky top-0 px-3 py-4 sm:px-6 sm:py-6">
-                  <CosmicActivityFeed />
-                </div>
-              </aside>
-            </div>
+          <div className="flex flex-1">
+            <main className="flex-1 lg:flex-[2] min-w-0">
+              <div className="px-3 py-4 sm:px-6 sm:py-6">
+                <Router />
+              </div>
+            </main>
+            <aside className="hidden lg:block lg:flex-1 min-w-[280px] max-w-[360px] border-l bg-background/50">
+              <div className="px-3 py-4 sm:px-6 sm:py-6">
+                <CosmicActivityFeed />
+              </div>
+            </aside>
           </div>
         </div>
       </div>
