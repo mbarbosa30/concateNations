@@ -1,4 +1,5 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
+import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -7,6 +8,8 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import ThemeToggle from "@/components/ThemeToggle";
 import MotivationalBanner from "@/components/MotivationalBanner";
+import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
+import { AchievementProvider, useAchievements } from "@/contexts/AchievementContext";
 import Dashboard from "@/pages/Dashboard";
 import Achievements from "@/pages/Achievements";
 import Forge from "@/pages/Forge";
@@ -25,32 +28,55 @@ function Router() {
   );
 }
 
-export default function App() {
+function AppContent() {
+  const [location] = useLocation();
+  const { trackPageVisit, trackBannerRead } = useAchievements();
+
+  useEffect(() => {
+    trackPageVisit(location);
+  }, [location, trackPageVisit]);
+
   const style = {
     "--sidebar-width": "20rem",
     "--sidebar-width-icon": "4rem",
   };
 
   return (
+    <SidebarProvider style={style as React.CSSProperties}>
+      <div className="flex h-screen w-full">
+        <AppSidebar />
+        <div className="flex flex-col flex-1 overflow-hidden">
+          <header className="flex items-center justify-between gap-4 p-4 border-b flex-shrink-0">
+            <SidebarTrigger data-testid="button-sidebar-toggle" />
+            <ThemeToggle />
+          </header>
+          <MotivationalBanner onPhraseChange={trackBannerRead} />
+          <main className="flex-1 overflow-y-auto">
+            <div className="container max-w-screen-2xl mx-auto p-6">
+              <Router />
+            </div>
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}
+
+function AppWithAuth() {
+  return (
+    <AuthProvider>
+      <AchievementProvider>
+        <AppContent />
+      </AchievementProvider>
+    </AuthProvider>
+  );
+}
+
+export default function App() {
+  return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <SidebarProvider style={style as React.CSSProperties}>
-          <div className="flex h-screen w-full">
-            <AppSidebar />
-            <div className="flex flex-col flex-1 overflow-hidden">
-              <header className="flex items-center justify-between p-4 border-b flex-shrink-0">
-                <SidebarTrigger data-testid="button-sidebar-toggle" />
-                <ThemeToggle />
-              </header>
-              <MotivationalBanner />
-              <main className="flex-1 overflow-y-auto">
-                <div className="container max-w-screen-2xl mx-auto p-6">
-                  <Router />
-                </div>
-              </main>
-            </div>
-          </div>
-        </SidebarProvider>
+        <AppWithAuth />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

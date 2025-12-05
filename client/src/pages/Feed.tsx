@@ -1,54 +1,39 @@
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useAuthContext } from "@/contexts/AuthContext";
 import LiveFeedItem from "@/components/LiveFeedItem";
-
-const feedItems = [
-  {
-    id: "1",
-    username: "CosmicNomad",
-    userInitials: "CN",
-    concateNatioName: "Quantum Toast Whisperer III: The Palindrome Awakening",
-    sourceAchievements: ["Toast Mastery", "Time Bender", "Palindrome Prophet"],
-    timestamp: "2m ago",
-    reactions: { heart: 42, flame: 17, brain: 89, sparkles: 23, zap: 56 },
-  },
-  {
-    id: "2",
-    username: "VoidSeeker",
-    userInitials: "VS",
-    concateNatioName: "Existential Hover Master of the Third Dimension",
-    sourceAchievements: ["Hover Specialist", "Reality Checker"],
-    timestamp: "5m ago",
-    reactions: { heart: 12, flame: 34, brain: 67, sparkles: 89, zap: 23 },
-  },
-  {
-    id: "3",
-    username: "TemporalWizard",
-    userInitials: "TW",
-    concateNatioName: "The Great Scroller: Cosmic Edition",
-    sourceAchievements: ["Cosmic Scroller", "Tab Walker", "Reality Glitch"],
-    timestamp: "12m ago",
-    reactions: { heart: 78, flame: 56, brain: 34, sparkles: 12, zap: 90 },
-  },
-  {
-    id: "4",
-    username: "AbsurdityCollector",
-    userInitials: "AC",
-    concateNatioName: "Palindrome Prophet Master Quantum",
-    sourceAchievements: ["Palindrome Prophet", "Quantum State"],
-    timestamp: "23m ago",
-    reactions: { heart: 45, flame: 23, brain: 56, sparkles: 67, zap: 34 },
-  },
-  {
-    id: "5",
-    username: "DimensionalDreamer",
-    userInitials: "DD",
-    concateNatioName: "Reality Checker of the Void-born Dimension",
-    sourceAchievements: ["Reality Checker", "Void Explorer", "Dimensional Walker"],
-    timestamp: "1h ago",
-    reactions: { heart: 89, flame: 67, brain: 45, sparkles: 78, zap: 56 },
-  },
-];
+import { Skeleton } from "@/components/ui/skeleton";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function Feed() {
+  const { isAuthenticated } = useAuthContext();
+
+  const { data: concatenatios, isLoading } = useQuery<any[]>({
+    queryKey: ['/api/concatenatios'],
+  });
+
+  const reactionMutation = useMutation({
+    mutationFn: async ({ id, reactionType }: { id: string; reactionType: string }) => {
+      const res = await apiRequest("POST", `/api/concatenatios/${id}/reactions`, { reactionType });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/concatenatios'] });
+    },
+  });
+
+  const feedItems = concatenatios?.map((item: any) => ({
+    id: item.id,
+    username: item.user?.username || "Anonymous",
+    userInitials: (item.user?.username || "A").slice(0, 2).toUpperCase(),
+    concateNatioName: item.name,
+    sourceAchievements: item.sourceAchievements || [],
+    timestamp: formatTimestamp(item.forgedAt),
+    reactions: item.reactions || { heart: 0, flame: 0, brain: 0, sparkles: 0, zap: 0 },
+    onReact: isAuthenticated 
+      ? (type: string) => reactionMutation.mutate({ id: item.id, reactionType: type })
+      : undefined,
+  })) || [];
+
   return (
     <div className="space-y-6">
       <div>
@@ -58,11 +43,36 @@ export default function Feed() {
         </p>
       </div>
 
-      <div className="max-w-3xl border rounded-lg overflow-hidden">
-        {feedItems.map((item) => (
-          <LiveFeedItem key={item.id} {...item} />
-        ))}
-      </div>
+      {isLoading ? (
+        <div className="max-w-3xl space-y-4">
+          {[1, 2, 3].map(i => <Skeleton key={i} className="h-40" />)}
+        </div>
+      ) : feedItems.length > 0 ? (
+        <div className="max-w-3xl border rounded-lg overflow-hidden">
+          {feedItems.map((item: any) => (
+            <LiveFeedItem key={item.id} {...item} />
+          ))}
+        </div>
+      ) : (
+        <div className="max-w-3xl text-center py-12 border rounded-lg bg-muted/20">
+          <p className="text-muted-foreground">No concateNatios forged yet. Be the first!</p>
+        </div>
+      )}
     </div>
   );
+}
+
+function formatTimestamp(date: string): string {
+  const now = new Date();
+  const then = new Date(date);
+  const diffMs = now.getTime() - then.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMins / 60);
+  const diffDays = Math.floor(diffHours / 24);
+
+  if (diffMins < 1) return "Just now";
+  if (diffMins < 60) return `${diffMins}m ago`;
+  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffDays < 7) return `${diffDays}d ago`;
+  return then.toLocaleDateString();
 }

@@ -1,73 +1,21 @@
+import { useQuery } from "@tanstack/react-query";
 import LeaderboardTable from "@/components/LeaderboardTable";
-
-const mockEntries = [
-  {
-    rank: 1,
-    username: "CosmicOverlord",
-    userInitials: "CO",
-    cosmicTier: "Abstract Concept",
-    concateNatiosCount: 847,
-    absurdityScore: 92847,
-  },
-  {
-    rank: 2,
-    username: "VoidMaster",
-    userInitials: "VM",
-    cosmicTier: "Dimensional Influencer",
-    concateNatiosCount: 623,
-    absurdityScore: 78234,
-  },
-  {
-    rank: 3,
-    username: "QuantumDreamer",
-    userInitials: "QD",
-    cosmicTier: "Dimensional Influencer",
-    concateNatiosCount: 512,
-    absurdityScore: 67891,
-  },
-  {
-    rank: 4,
-    username: "TemporalNomad",
-    userInitials: "TN",
-    cosmicTier: "Curious Blob",
-    concateNatiosCount: 389,
-    absurdityScore: 54123,
-  },
-  {
-    rank: 5,
-    username: "ExistentialSeeker",
-    userInitials: "ES",
-    cosmicTier: "Curious Blob",
-    concateNatiosCount: 267,
-    absurdityScore: 41789,
-  },
-  {
-    rank: 6,
-    username: "RealityBender",
-    userInitials: "RB",
-    cosmicTier: "Mundane Mortal",
-    concateNatiosCount: 198,
-    absurdityScore: 32456,
-  },
-  {
-    rank: 7,
-    username: "AbsurdityKing",
-    userInitials: "AK",
-    cosmicTier: "Mundane Mortal",
-    concateNatiosCount: 156,
-    absurdityScore: 28901,
-  },
-  {
-    rank: 8,
-    username: "VibeCollector",
-    userInitials: "VC",
-    cosmicTier: "Mundane Mortal",
-    concateNatiosCount: 134,
-    absurdityScore: 24567,
-  },
-];
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Leaderboard() {
+  const { data: leaderboard, isLoading } = useQuery<any[]>({
+    queryKey: ['/api/leaderboard'],
+  });
+
+  const entries = leaderboard?.map((user, index) => ({
+    rank: index + 1,
+    username: user.username,
+    userInitials: user.username.slice(0, 2).toUpperCase(),
+    cosmicTier: user.cosmicTier,
+    concateNatiosCount: user.tierLevel * 10,
+    absurdityScore: user.absurdityScore,
+  })) || [];
+
   return (
     <div className="space-y-6">
       <div>
@@ -77,7 +25,15 @@ export default function Leaderboard() {
         </p>
       </div>
 
-      <LeaderboardTable entries={mockEntries} />
+      {isLoading ? (
+        <Skeleton className="h-96" />
+      ) : entries.length > 0 ? (
+        <LeaderboardTable entries={entries} />
+      ) : (
+        <div className="text-center py-12 border rounded-lg bg-muted/20">
+          <p className="text-muted-foreground">No cosmic beings have emerged yet</p>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,104 +1,137 @@
+import { useQuery } from "@tanstack/react-query";
+import { useAuthContext } from "@/contexts/AuthContext";
 import CosmicTierCard from "@/components/CosmicTierCard";
 import AchievementCard from "@/components/AchievementCard";
 import LiveFeedItem from "@/components/LiveFeedItem";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Clock, Zap, Brain, Flame } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Link } from "wouter";
+import { Clock, Sparkles, Zap, Brain, Flame, Star } from "lucide-react";
+
+const iconMap: Record<string, any> = {
+  "Temporal Anomalies": Clock,
+  "Vibes Only": Sparkles,
+  "Existential Dread": Zap,
+  "Reality Glitches": Brain,
+  "Quantum States": Flame,
+  default: Star,
+};
 
 export default function Dashboard() {
-  const recentAchievements = [
-    {
-      id: "1",
-      name: "Quantum Toast Whisperer",
-      description: "Refreshed the page exactly 7 times in a row",
-      category: "Temporal Anomalies",
-      earnedDate: "2 days ago",
-      rarity: "rare" as const,
-      icon: Clock,
-    },
-    {
-      id: "2",
-      name: "Existential Hover Master",
-      description: "Hovered over a button for precisely 4.2 seconds",
-      category: "Vibes Only",
-      earnedDate: "5 hours ago",
-      rarity: "legendary" as const,
-      icon: Sparkles,
-    },
-    {
-      id: "3",
-      name: "Palindrome Prophet",
-      description: "Typed 'racecar' backwards",
-      category: "Existential Dread",
-      earnedDate: "Just now",
-      rarity: "uncommon" as const,
-      icon: Zap,
-    },
-  ];
+  const { user, isAuthenticated, openAuthModal } = useAuthContext();
 
-  const recentFeed = [
-    {
-      id: "1",
-      username: "CosmicNomad",
-      userInitials: "CN",
-      concateNatioName: "Quantum Toast Whisperer III: The Palindrome Awakening",
-      sourceAchievements: ["Toast Mastery", "Time Bender", "Palindrome Prophet"],
-      timestamp: "2m ago",
-      reactions: { heart: 42, flame: 17, brain: 89, sparkles: 23, zap: 56 },
-    },
-    {
-      id: "2",
-      username: "VoidSeeker",
-      userInitials: "VS",
-      concateNatioName: "Existential Hover Master of the Third Dimension",
-      sourceAchievements: ["Hover Specialist", "Reality Checker"],
-      timestamp: "5m ago",
-      reactions: { heart: 12, flame: 34, brain: 67, sparkles: 89, zap: 23 },
-    },
-  ];
+  const { data: userAchievements, isLoading: loadingAchievements } = useQuery<any[]>({
+    queryKey: ['/api/user/achievements'],
+    enabled: isAuthenticated,
+  });
+
+  const { data: concatenatios, isLoading: loadingFeed } = useQuery<any[]>({
+    queryKey: ['/api/concatenatios'],
+  });
+
+  const recentAchievements = userAchievements?.slice(0, 3) || [];
+  const recentFeed = concatenatios?.slice(0, 3) || [];
+
+  if (!isAuthenticated) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6">
+        <h1 className="text-5xl font-black gradient-text">Welcome to concateNatios</h1>
+        <p className="text-xl text-muted-foreground max-w-lg">
+          The next evolution of reputation systems. Earn absurd achievements, forge cosmic concateNatios, and ascend through dimensional tiers.
+        </p>
+        <Button size="lg" onClick={openAuthModal} data-testid="button-get-started">
+          <Sparkles className="w-4 h-4 mr-2" />
+          Enter the Cosmos
+        </Button>
+      </div>
+    );
+  }
+
+  const tierProgress = user ? Math.min(100, (user.absurdityScore % 10000) / 100) : 0;
+  const concatenatiosCount = concatenatios?.filter(c => c.userId === user?.id).length || 0;
 
   return (
     <div className="space-y-8">
       <div>
         <h2 className="text-3xl font-black tracking-tight mb-6">Dashboard</h2>
         <CosmicTierCard
-          currentTier="Dimensional Influencer"
-          tierLevel={3}
-          progressToNext={67}
-          concateNatiosCount={12}
-          absurdityScore={8472}
+          currentTier={user?.cosmicTier || "Mundane Mortal"}
+          tierLevel={user?.tierLevel || 1}
+          progressToNext={tierProgress}
+          concateNatiosCount={concatenatiosCount}
+          absurdityScore={user?.absurdityScore || 0}
         />
       </div>
 
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold">Recent Achievements</h3>
-          <Button variant="outline" size="sm" data-testid="button-view-all-achievements">
-            View All
-          </Button>
+        <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
+          <h3 className="text-xl font-bold">Your Achievements</h3>
+          <Link href="/achievements">
+            <Button variant="outline" size="sm" data-testid="button-view-all-achievements">
+              View All
+            </Button>
+          </Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {recentAchievements.map((achievement) => (
-            <AchievementCard
-              key={achievement.id}
-              {...achievement}
-              onUseInForge={() => console.log(`Using ${achievement.name} in forge`)}
-            />
-          ))}
-        </div>
+        
+        {loadingAchievements ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[1, 2, 3].map(i => <Skeleton key={i} className="h-40" />)}
+          </div>
+        ) : recentAchievements.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentAchievements.map((ua: any) => (
+              <AchievementCard
+                key={ua.id}
+                id={ua.achievement.id}
+                name={ua.achievement.name}
+                description={ua.achievement.description}
+                category={ua.achievement.category}
+                earnedDate={new Date(ua.earnedAt).toLocaleDateString()}
+                rarity={ua.achievement.rarity}
+                icon={iconMap[ua.achievement.category] || iconMap.default}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-8 border rounded-lg bg-muted/20">
+            <p className="text-muted-foreground mb-4">No achievements yet. Start exploring to earn some!</p>
+            <p className="text-sm text-muted-foreground font-mono">Hint: Try refreshing 7 times...</p>
+          </div>
+        )}
       </div>
 
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
           <h3 className="text-xl font-bold">Community Feed</h3>
-          <Button variant="outline" size="sm" data-testid="button-view-full-feed">
-            View Full Feed
-          </Button>
+          <Link href="/feed">
+            <Button variant="outline" size="sm" data-testid="button-view-full-feed">
+              View Full Feed
+            </Button>
+          </Link>
         </div>
-        <div className="border rounded-lg overflow-hidden">
-          {recentFeed.map((item) => (
-            <LiveFeedItem key={item.id} {...item} />
-          ))}
-        </div>
+        
+        {loadingFeed ? (
+          <Skeleton className="h-60" />
+        ) : recentFeed.length > 0 ? (
+          <div className="border rounded-lg overflow-hidden">
+            {recentFeed.map((item: any) => (
+              <LiveFeedItem
+                key={item.id}
+                id={item.id}
+                username={item.user?.username || "Anonymous"}
+                userInitials={(item.user?.username || "A").slice(0, 2).toUpperCase()}
+                concateNatioName={item.name}
+                sourceAchievements={item.sourceAchievements || []}
+                timestamp={new Date(item.forgedAt).toLocaleDateString()}
+                reactions={item.reactions || { heart: 0, flame: 0, brain: 0, sparkles: 0, zap: 0 }}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-8 border rounded-lg bg-muted/20">
+            <p className="text-muted-foreground">No concateNatios forged yet. Be the first!</p>
+          </div>
+        )}
       </div>
     </div>
   );

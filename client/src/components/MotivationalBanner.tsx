@@ -9,7 +9,11 @@ const phrases = [
   "Forge the impossible, achieve the meaningless",
 ];
 
-export default function MotivationalBanner() {
+interface MotivationalBannerProps {
+  onPhraseChange?: () => void;
+}
+
+export default function MotivationalBanner({ onPhraseChange }: MotivationalBannerProps) {
   const [currentPhrase, setCurrentPhrase] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -20,11 +24,12 @@ export default function MotivationalBanner() {
       setTimeout(() => {
         setCurrentPhrase((prev) => (prev + 1) % phrases.length);
         setIsVisible(true);
+        onPhraseChange?.();
       }, 300);
     }, 8000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [onPhraseChange]);
 
   return (
     <div className="bg-primary/5 border-y py-3 overflow-hidden">
