@@ -22,6 +22,10 @@ const MemoryStoreSession = MemoryStore(session);
 
 const isProduction = process.env.NODE_ENV === 'production';
 
+if (isProduction) {
+  app.set('trust proxy', 1);
+}
+
 app.use(session({
   secret: process.env.SESSION_SECRET || 'concatenatios-cosmic-secret',
   resave: false,
