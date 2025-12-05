@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import bcrypt from "bcryptjs";
 import { storage } from "./storage";
-import { insertUserSchema, insertConcatenatioSchema, insertReactionSchema } from "@shared/schema";
+import { insertUserSchema, insertConcatenatioSchema, insertReactionSchema, insertCommentSchema } from "@shared/schema";
 
 function requireAuth(req: Request, res: Response, next: NextFunction) {
   if (!req.session.userId) {
@@ -244,6 +244,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(sanitized);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch leaderboard" });
+    }
+  });
+
+  app.get("/api/concatenatios/:id/comments", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const comments = await storage.getComments(id);
+      const sanitized = comments.map(c => ({
+        ...c,
+        user: sanitizeUser(c.user),
+      }));
+      res.json(sanitized);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch comments" });
+    }
+  });
+
+  app.post("/api/concatenatios/:id/comments", requireAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { content } = req.body;
+      
+      if (!content || typeof content !== "string" || content.trim().length === 0) {
+        return res.status(400).json({ error: "Comment content required" });
+      }
+      
+      if (content.length > 500) {
+        return res.status(400).json({ error: "Comment too long (max 500 chars)" });
+      }
+      
+      const comment = await storage.addComment({
+        concatenatioId: id,
+        userId: req.session.userId!,
+        content: content.trim(),
+      });
+      
+      const user = await storage.getUser(req.session.userId!);
+      res.json({ ...comment, user: user ? sanitizeUser(user) : null });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to add comment" });
+    }
+  });
+
+  app.post("/api/comments/:id/resonate", requireAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.resonateComment(id);
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to resonate with comment" });
     }
   });
 

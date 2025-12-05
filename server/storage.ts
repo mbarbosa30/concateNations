@@ -3,7 +3,8 @@ import {
   type Achievement, type InsertAchievement,
   type UserAchievement, type InsertUserAchievement,
   type Concatenatio, type InsertConcatenatio,
-  type Reaction, type InsertReaction
+  type Reaction, type InsertReaction,
+  type Comment, type InsertComment
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import bcrypt from "bcryptjs";
@@ -30,6 +31,10 @@ export interface IStorage {
   addReaction(reaction: InsertReaction): Promise<Reaction>;
   removeReaction(userId: string, concatenatioId: string, reactionType: string): Promise<void>;
   
+  getComments(concatenatioId: string): Promise<(Comment & { user: User })[]>;
+  addComment(comment: InsertComment): Promise<Comment>;
+  resonateComment(commentId: string): Promise<void>;
+  
   getLeaderboard(): Promise<User[]>;
   getLeaderboardWithCounts(): Promise<(User & { concatenatiosCount: number })[]>;
 }
@@ -40,6 +45,7 @@ export class MemStorage implements IStorage {
   private userAchievements: Map<string, UserAchievement>;
   private concatenatios: Map<string, Concatenatio>;
   private reactions: Map<string, Reaction>;
+  private comments: Map<string, Comment>;
 
   private initialized: Promise<void>;
   
@@ -49,6 +55,7 @@ export class MemStorage implements IStorage {
     this.userAchievements = new Map();
     this.concatenatios = new Map();
     this.reactions = new Map();
+    this.comments = new Map();
     
     this.initialized = this.initialize();
   }
@@ -377,8 +384,8 @@ export class MemStorage implements IStorage {
     const concatenatioIds = Array.from(this.concatenatios.keys());
     
     for (const concatId of concatenatioIds) {
-      // Each concatenatio gets 0-15 random reactions
-      const numReactions = Math.floor(Math.random() * 16);
+      // Each concatenatio gets 5-25 random reactions
+      const numReactions = Math.floor(Math.random() * 21) + 5;
       for (let i = 0; i < numReactions; i++) {
         const randomUserId = userIds[Math.floor(Math.random() * userIds.length)];
         const randomType = reactionTypes[Math.floor(Math.random() * reactionTypes.length)];
@@ -396,6 +403,79 @@ export class MemStorage implements IStorage {
             reactionType: randomType,
           });
         }
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // COSMIC COMMENTS - Wisdom and nonsense from the interdimensional peanut gallery
+    // ═══════════════════════════════════════════════════════════════════════════
+    const cosmicComments = [
+      "I stared at this for 47 minutes and now I understand calculus. And also nothing.",
+      "My third eye opened, saw this, and immediately requested a refund.",
+      "This radiates the same energy as a cat that accidentally turned on a vacuum.",
+      "I showed this to my therapist. She retired.",
+      "The prophecy... it's TRUE.",
+      "I felt this in my soul's API layer. Status 200: Vibes received.",
+      "This is what happens when you divide by zero but emotionally.",
+      "My ancestors are rolling in their graves. In appreciation.",
+      "I tried to explain this to my mom and now she thinks I'm in a cult. Fair.",
+      "The void is not supposed to wink back. Why is it winking back.",
+      "This has the same aura as a vending machine that gives you two snacks.",
+      "I'm not crying, you're crying. Actually no, we're both crying. In binary.",
+      "Finally, someone who understands that semicolons are a state of mind.",
+      "This changed my perspective. Literally. My monitor is now upside down.",
+      "I've seen things you people wouldn't believe... and this is one of them.",
+      "The cosmic bureaucracy has filed this under 'Too Real For Reality'.",
+      "My coffee turned cold while I was comprehending this. Worth it.",
+      "Plot twist: we were the deprecated APIs all along.",
+      "This is giving 'I forgot my password but emotionally'.",
+      "Somewhere, a debugger is crying. Tears of joy? Unclear.",
+      "I need this framed and hung in the Interdimensional DMV.",
+      "The universe expanded 0.3% after this was forged. Scientists baffled.",
+      "This entity once gave me career advice. I'm now a professional void-starer.",
+      "Imagine explaining this to someone from 1950. Now imagine explaining it to anyone.",
+      "I feel like I just got rickrolled by existence itself.",
+      "This has massive 'forgot the semicolon but it compiled anyway' energy.",
+      "My router started dreaming after I viewed this. Dreams of electric sheep.",
+      "Alexa, play 'The Sound of Silence' but make it cosmic.",
+      "I'm in this photo and I don't like it. Wait, this isn't a photo. WHAT IS IT.",
+      "The ancient scrolls mentioned this day would come.",
+      "My cat looked at this and achieved enlightenment. Then knocked it off the table.",
+      "This resonates with the frequency of a printer working on the first try.",
+      "I'm adding this to my LinkedIn as a skill: 'Witnessed cosmic brilliance'.",
+      "The README for existence should include a section on this.",
+      "I've been training my whole life for this moment. Still not ready.",
+      "This is what the inside of a black hole looks like but make it aesthetic.",
+      "My git history is now haunted by the spirit of this creation.",
+      "Whoever forged this owes me a new understanding of reality.",
+      "The stack trace of my existence now includes this moment.",
+      "This is simultaneously a feature and a bug in the universe's codebase.",
+    ];
+
+    // Add 2-5 comments to each concatenatio
+    for (const concatId of concatenatioIds) {
+      const numComments = Math.floor(Math.random() * 4) + 2;
+      const usedComments = new Set<number>();
+      
+      for (let i = 0; i < numComments; i++) {
+        let commentIndex: number;
+        do {
+          commentIndex = Math.floor(Math.random() * cosmicComments.length);
+        } while (usedComments.has(commentIndex));
+        usedComments.add(commentIndex);
+        
+        const randomUserId = userIds[Math.floor(Math.random() * userIds.length)];
+        const commentId = randomUUID();
+        const hoursAgo = Math.floor(Math.random() * 72);
+        
+        this.comments.set(commentId, {
+          id: commentId,
+          concatenatioId: concatId,
+          userId: randomUserId,
+          content: cosmicComments[commentIndex],
+          cosmicResonance: Math.floor(Math.random() * 15),
+          createdAt: new Date(Date.now() - hoursAgo * 60 * 60 * 1000),
+        });
       }
     }
   }
@@ -566,6 +646,39 @@ export class MemStorage implements IStorage {
       ...user,
       concatenatiosCount: Array.from(this.concatenatios.values()).filter(c => c.userId === user.id).length,
     }));
+  }
+
+  async getComments(concatenatioId: string): Promise<(Comment & { user: User })[]> {
+    return Array.from(this.comments.values())
+      .filter(c => c.concatenatioId === concatenatioId)
+      .map(c => ({
+        ...c,
+        user: this.users.get(c.userId)!,
+      }))
+      .filter(c => c.user)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async addComment(comment: InsertComment): Promise<Comment> {
+    const id = randomUUID();
+    const newComment: Comment = { 
+      ...comment, 
+      id, 
+      cosmicResonance: 0,
+      createdAt: new Date() 
+    };
+    this.comments.set(id, newComment);
+    return newComment;
+  }
+
+  async resonateComment(commentId: string): Promise<void> {
+    const comment = this.comments.get(commentId);
+    if (comment) {
+      this.comments.set(commentId, { 
+        ...comment, 
+        cosmicResonance: comment.cosmicResonance + 1 
+      });
+    }
   }
 }
 

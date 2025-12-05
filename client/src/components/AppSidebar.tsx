@@ -18,11 +18,11 @@ import { useAuthContext } from "@/contexts/AuthContext";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const menuItems = [
-  { title: "Dashboard", url: "/", icon: Home, badge: null },
+  { title: "Cosmic Feed", url: "/", icon: Activity },
+  { title: "Dashboard", url: "/dashboard", icon: Home },
   { title: "Achievement Library", url: "/achievements", icon: Sparkles, requiresAuth: true },
   { title: "Concatenation Forge", url: "/forge", icon: Flame, requiresAuth: true },
   { title: "Cosmic Leaderboard", url: "/leaderboard", icon: Trophy },
-  { title: "Live Feed", url: "/feed", icon: Activity },
 ];
 
 export function AppSidebar() {

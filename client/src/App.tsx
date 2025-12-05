@@ -20,7 +20,8 @@ import Feed from "@/pages/Feed";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Dashboard} />
+      <Route path="/" component={Feed} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path="/achievements" component={Achievements} />
       <Route path="/forge" component={Forge} />
       <Route path="/leaderboard" component={Leaderboard} />

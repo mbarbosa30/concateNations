@@ -47,6 +47,15 @@ export const reactions = pgTable("reactions", {
   reactionType: text("reaction_type").notNull(),
 });
 
+export const comments = pgTable("comments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  concatenatioId: varchar("concatenatio_id").notNull().references(() => concatenatios.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  content: text("content").notNull(),
+  cosmicResonance: integer("cosmic_resonance").notNull().default(0),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -70,6 +79,12 @@ export const insertReactionSchema = createInsertSchema(reactions).omit({
   id: true,
 });
 
+export const insertCommentSchema = createInsertSchema(comments).omit({
+  id: true,
+  createdAt: true,
+  cosmicResonance: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type Achievement = typeof achievements.$inferSelect;
@@ -80,3 +95,5 @@ export type Concatenatio = typeof concatenatios.$inferSelect;
 export type InsertConcatenatio = z.infer<typeof insertConcatenatioSchema>;
 export type Reaction = typeof reactions.$inferSelect;
 export type InsertReaction = z.infer<typeof insertReactionSchema>;
+export type Comment = typeof comments.$inferSelect;
+export type InsertComment = z.infer<typeof insertCommentSchema>;
