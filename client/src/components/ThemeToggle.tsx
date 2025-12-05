@@ -24,6 +24,7 @@ export default function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={toggleTheme}
+      className="h-10 w-10 sm:h-9 sm:w-9"
       data-testid="button-theme-toggle"
     >
       {theme === "dark" ? (

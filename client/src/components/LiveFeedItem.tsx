@@ -198,32 +198,32 @@ export default function LiveFeedItem({
   const totalReactions = Object.values(reactions).reduce((a, b) => a + b, 0);
 
   return (
-    <div className="p-4 border-b last:border-b-0 hover-elevate" data-testid={`feed-item-${id}`}>
+    <div className="p-3 sm:p-4 border-b last:border-b-0 hover-elevate" data-testid={`feed-item-${id}`}>
       <div className="flex gap-3">
-        <Avatar className="w-10 h-10 border-2 border-primary/30 glow-purple" data-testid={`avatar-${id}`}>
+        <Avatar className="w-10 h-10 sm:w-10 sm:h-10 border-2 border-primary/30 glow-purple shrink-0" data-testid={`avatar-${id}`}>
           <AvatarFallback className="bg-primary/10 text-primary font-semibold">
             {userInitials}
           </AvatarFallback>
         </Avatar>
 
         <div className="flex-1 min-w-0">
-          <div className="flex items-baseline gap-2 flex-wrap mb-2">
-            <span className="font-semibold" data-testid={`text-username-${id}`}>{username}</span>
-            <span className="text-sm text-muted-foreground">just forged:</span>
-            <span className="text-sm text-muted-foreground font-mono">{timestamp}</span>
+          <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap mb-2">
+            <span className="font-semibold text-sm sm:text-base" data-testid={`text-username-${id}`}>{username}</span>
+            <span className="text-xs sm:text-sm text-muted-foreground hidden sm:inline">just forged:</span>
+            <span className="text-xs sm:text-sm text-muted-foreground font-mono">{timestamp}</span>
           </div>
 
-          <h3 className="text-lg font-bold gradient-text mb-2 glitch-text" data-testid={`text-concatenatio-name-${id}`}>
+          <h3 className="text-base sm:text-lg font-bold gradient-text mb-2 glitch-text break-words" data-testid={`text-concatenatio-name-${id}`}>
             {concateNatioName}
           </h3>
 
           {lore && (
-            <p className="text-sm text-muted-foreground italic mb-3 leading-relaxed" data-testid={`text-lore-${id}`}>
+            <p className="text-xs sm:text-sm text-muted-foreground italic mb-3 leading-relaxed" data-testid={`text-lore-${id}`}>
               "{lore}"
             </p>
           )}
 
-          <div className="flex flex-wrap gap-2 mb-3">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3">
             {sourceAchievements.map((achievement, index) => (
               <Badge key={index} variant="outline" className="text-xs font-mono">
                 {achievement}
@@ -231,7 +231,7 @@ export default function LiveFeedItem({
             ))}
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
             {Object.entries(reactions).map(([type, count]) => {
               const config = reactionConfig[type as keyof typeof reactionConfig];
               if (!config) return null;
@@ -242,13 +242,13 @@ export default function LiveFeedItem({
                   key={type}
                   size="sm"
                   variant="ghost"
-                  className={`h-8 px-2 gap-1 transition-all ${config.color} ${reactionMutation.isPending ? 'opacity-50' : ''}`}
+                  className={`min-h-10 sm:min-h-9 px-2 sm:px-3 gap-1.5 transition-all ${config.color} ${reactionMutation.isPending ? 'opacity-50' : ''}`}
                   onClick={() => handleReaction(type)}
                   disabled={reactionMutation.isPending}
                   title={config.label}
                   data-testid={`button-react-${type}-${id}`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                   <span className="text-xs font-mono">{count}</span>
                 </Button>
               );
@@ -257,16 +257,16 @@ export default function LiveFeedItem({
             <Button
               size="sm"
               variant="ghost"
-              className="h-8 px-2 gap-1 ml-auto"
+              className="min-h-10 sm:min-h-9 px-2 sm:px-3 gap-1.5 ml-auto"
               onClick={() => setShowComments(!showComments)}
               data-testid={`button-comments-${id}`}
             >
-              <MessageCircle className="w-3.5 h-3.5" />
+              <MessageCircle className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               <span className="text-xs font-mono">{comments.length || "..."}</span>
               {showComments ? (
-                <ChevronUp className="w-3 h-3" />
+                <ChevronUp className="w-3.5 h-3.5" />
               ) : (
-                <ChevronDown className="w-3 h-3" />
+                <ChevronDown className="w-3.5 h-3.5" />
               )}
             </Button>
           </div>
@@ -286,10 +286,10 @@ export default function LiveFeedItem({
                   No transmissions yet. Be the first to breach the dimensional silence.
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {comments.map((comment) => (
-                    <div key={comment.id} className="flex gap-2 group" data-testid={`comment-${comment.id}`}>
-                      <Avatar className="w-6 h-6 border border-primary/20">
+                    <div key={comment.id} className="flex gap-2 sm:gap-3 group" data-testid={`comment-${comment.id}`}>
+                      <Avatar className="w-8 h-8 sm:w-6 sm:h-6 border border-primary/20 shrink-0">
                         <AvatarFallback className="text-xs bg-primary/5">
                           {comment.user.username.slice(0, 2).toUpperCase()}
                         </AvatarFallback>
@@ -299,16 +299,16 @@ export default function LiveFeedItem({
                           <span className="text-sm font-medium">{comment.user.username}</span>
                           <span className="text-xs text-muted-foreground">{formatCommentTime(comment.createdAt)}</span>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-0.5">{comment.content}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{comment.content}</p>
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-6 px-1 gap-1 mt-1 text-xs opacity-60 hover:opacity-100"
+                          className="min-h-9 px-2 gap-1.5 mt-1 text-xs opacity-60 hover:opacity-100"
                           onClick={() => handleResonate(comment.id)}
                           title="Cosmic Resonance"
                           data-testid={`button-resonate-${comment.id}`}
                         >
-                          <Waves className="w-3 h-3" />
+                          <Waves className="w-4 h-4 sm:w-3 sm:h-3" />
                           <span className="font-mono">{comment.cosmicResonance}</span>
                         </Button>
                       </div>
@@ -317,10 +317,10 @@ export default function LiveFeedItem({
                 </div>
               )}
 
-              <div className="flex gap-2 mt-3">
+              <div className="flex gap-2 mt-4">
                 <Textarea
                   placeholder={isAuthenticated ? "Transmit your thoughts into the cosmic void..." : "Log in to transmit..."}
-                  className="min-h-[60px] text-sm resize-none"
+                  className="min-h-[70px] text-sm resize-none"
                   value={newComment}
                   onChange={(e) => setNewComment(e.target.value)}
                   disabled={!isAuthenticated || commentMutation.isPending}
@@ -331,10 +331,10 @@ export default function LiveFeedItem({
                   size="icon"
                   onClick={handleSubmitComment}
                   disabled={!isAuthenticated || !newComment.trim() || commentMutation.isPending}
-                  className="shrink-0"
+                  className="shrink-0 h-10 w-10"
                   data-testid={`button-submit-comment-${id}`}
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-5 h-5" />
                 </Button>
               </div>
             </div>

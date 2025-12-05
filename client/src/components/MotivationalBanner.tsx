@@ -61,9 +61,9 @@ export default function MotivationalBanner({ onPhraseChange }: MotivationalBanne
   }, [onPhraseChange]);
 
   return (
-    <div className="bg-primary/5 border-y py-3 overflow-hidden">
+    <div className="bg-primary/5 border-y py-2 sm:py-3 px-3 overflow-hidden">
       <div
-        className={`text-center text-lg font-light italic transition-opacity duration-300 ${
+        className={`text-center text-sm sm:text-lg font-light italic transition-opacity duration-300 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
         data-testid="text-motivational-phrase"

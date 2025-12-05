@@ -39,25 +39,26 @@ function AppContent() {
   }, [location, trackPageVisit]);
 
   const style = {
-    "--sidebar-width": "20rem",
-    "--sidebar-width-icon": "4rem",
+    "--sidebar-width": "18rem",
+    "--sidebar-width-mobile": "18rem",
+    "--sidebar-width-icon": "3rem",
   };
 
   return (
-    <SidebarProvider style={style as React.CSSProperties}>
+    <SidebarProvider style={style as React.CSSProperties} defaultOpen={false}>
       <div className="flex h-screen w-full crt-effect reality-distort">
         <AppSidebar />
-        <div className="flex flex-col flex-1 overflow-hidden">
-          <header className="flex items-center justify-between gap-4 p-4 border-b flex-shrink-0">
-            <SidebarTrigger data-testid="button-sidebar-toggle" />
-            <div className="flex-1 max-w-md">
+        <div className="flex flex-col flex-1 overflow-hidden min-w-0">
+          <header className="flex items-center justify-between gap-2 sm:gap-4 p-3 sm:p-4 border-b flex-shrink-0">
+            <SidebarTrigger className="h-10 w-10 sm:h-9 sm:w-9" data-testid="button-sidebar-toggle" />
+            <div className="flex-1 max-w-md hidden sm:block">
               <CosmicOverheatMeter />
             </div>
             <ThemeToggle />
           </header>
           <MotivationalBanner onPhraseChange={trackBannerRead} />
           <main className="flex-1 overflow-y-auto">
-            <div className="container max-w-screen-2xl mx-auto p-6">
+            <div className="container max-w-screen-2xl mx-auto px-3 py-4 sm:p-6">
               <Router />
             </div>
           </main>

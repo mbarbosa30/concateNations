@@ -36,17 +36,17 @@ export default function Feed() {
   })) || [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div>
-        <h2 className="text-3xl font-black tracking-tight mb-2">Live Community Feed</h2>
-        <p className="text-muted-foreground">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-1 sm:mb-2">Live Community Feed</h2>
+        <p className="text-sm sm:text-base text-muted-foreground">
           Witness the cosmic creations of your fellow concatenators
         </p>
       </div>
 
       {isLoading ? (
         <div className="max-w-3xl space-y-4">
-          {[1, 2, 3].map(i => <Skeleton key={i} className="h-40" />)}
+          {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 sm:h-40" />)}
         </div>
       ) : feedItems.length > 0 ? (
         <div className="max-w-3xl border rounded-lg overflow-hidden">
@@ -55,8 +55,8 @@ export default function Feed() {
           ))}
         </div>
       ) : (
-        <div className="max-w-3xl text-center py-12 border rounded-lg bg-muted/20">
-          <p className="text-muted-foreground">No concateNatios forged yet. Be the first!</p>
+        <div className="max-w-3xl text-center py-8 sm:py-12 border rounded-lg bg-muted/20">
+          <p className="text-sm sm:text-base text-muted-foreground">No concateNatios forged yet. Be the first!</p>
         </div>
       )}
     </div>

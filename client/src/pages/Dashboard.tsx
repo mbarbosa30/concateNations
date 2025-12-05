@@ -35,12 +35,12 @@ export default function Dashboard() {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6">
-        <h1 className="text-5xl font-black gradient-text">Welcome to concateNatios</h1>
-        <p className="text-xl text-muted-foreground max-w-lg">
+      <div className="flex flex-col items-center justify-center min-h-[50vh] sm:min-h-[60vh] text-center space-y-4 sm:space-y-6 px-2">
+        <h1 className="text-3xl sm:text-5xl font-black gradient-text">Welcome to concateNatios</h1>
+        <p className="text-base sm:text-xl text-muted-foreground max-w-lg">
           The next evolution of reputation systems. Earn absurd achievements, forge cosmic concateNatios, and ascend through dimensional tiers.
         </p>
-        <Button size="lg" onClick={openAuthModal} data-testid="button-get-started">
+        <Button size="lg" onClick={openAuthModal} className="min-h-12" data-testid="button-get-started">
           <Sparkles className="w-4 h-4 mr-2" />
           Enter the Cosmos
         </Button>
@@ -52,9 +52,9 @@ export default function Dashboard() {
   const concatenatiosCount = concatenatios?.filter(c => c.userId === user?.id).length || 0;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <div>
-        <h2 className="text-3xl font-black tracking-tight mb-6">Dashboard</h2>
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-4 sm:mb-6">Dashboard</h2>
         <CosmicTierCard
           currentTier={user?.cosmicTier || "Mundane Mortal"}
           tierLevel={user?.tierLevel || 1}
@@ -65,10 +65,10 @@ export default function Dashboard() {
       </div>
 
       <div>
-        <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
-          <h3 className="text-xl font-bold">Your Achievements</h3>
+        <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
+          <h3 className="text-lg sm:text-xl font-bold">Your Achievements</h3>
           <Link href="/achievements">
-            <Button variant="outline" size="sm" data-testid="button-view-all-achievements">
+            <Button variant="outline" size="sm" className="min-h-10 sm:min-h-9" data-testid="button-view-all-achievements">
               View All
             </Button>
           </Link>
@@ -102,10 +102,10 @@ export default function Dashboard() {
       </div>
 
       <div>
-        <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
-          <h3 className="text-xl font-bold">Community Feed</h3>
+        <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
+          <h3 className="text-lg sm:text-xl font-bold">Community Feed</h3>
           <Link href="/feed">
-            <Button variant="outline" size="sm" data-testid="button-view-full-feed">
+            <Button variant="outline" size="sm" className="min-h-10 sm:min-h-9" data-testid="button-view-full-feed">
               View Full Feed
             </Button>
           </Link>
