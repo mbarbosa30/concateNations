@@ -68,11 +68,19 @@ Preferred communication style: Simple, everyday language.
 ### Authentication & Authorization
 
 **Authentication Flow**:
-- Username/password authentication with passwords stored in plain text (no hashing implemented)
+- Username/password authentication with bcrypt password hashing (10 salt rounds)
 - Session-based auth with userId stored in express-session
+- Secure session cookies (httpOnly, secure in production, sameSite: lax)
 - No JWT tokens, relies entirely on server-side sessions
 
-**Authorization**: Simple session check via `requireAuth` middleware that returns 401 if `req.session.userId` is not present.
+**Security Measures**:
+- All API responses sanitize user data (password hash never exposed)
+- `requireAuth` middleware protects all mutation routes (forge, earn achievement, reactions)
+- Input validation on all endpoints (reaction types, cosmic potential range, achievement existence)
+- Duplicate achievement prevention checks
+- Demo users have pre-hashed passwords for development
+
+**Authorization**: `requireAuth` middleware returns 401 if `req.session.userId` is not present.
 
 **User Experience**: Modal-based authentication (AuthModal component) with tabbed login/register interface. Auth state managed globally via AuthContext.
 
